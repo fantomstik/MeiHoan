@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0D0D12</color>
+    <color name="surface_dark">#171720</color>
+    <color name="surface_card">#22222F</color>
+    <color name="accent_pink">#FF5A8A</color>
+    <color name="accent_pink_dim">#44FF5A8A</color>
+    <color name="accent_teal">#36D6C3</color>
+    <color name="accent_teal_dim">#3336D6C3</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A6A6BA</color>
+    <color name="divider_dark">#2B2B3A</color>
+</resources>
