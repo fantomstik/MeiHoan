@@ -443,7 +443,7 @@ object MakeupEngine {
                         faceW = faceW,
                         faceH = faceH,
                         faceCx = faceCx,
-                        style = config.decorStyle,
+                        decorStyle = config.decorStyle,
                         intensity = config.decorIntensity.coerceIn(0f, 1f)
                     )
                 }
@@ -1429,11 +1429,11 @@ object MakeupEngine {
         faceW: Float,
         faceH: Float,
         faceCx: Float,
-        style: DecorStyle,
+        decorStyle: DecorStyle,
         intensity: Float
     ) {
         val box = face.boundingBox
-        when (style) {
+        when (decorStyle) {
             DecorStyle.FRECKLES -> {
                 // Deterministic PRNG based on face bounds so dragging sliders never flickers
                 val seed = (box.left.toLong() * 73856093L) xor
