@@ -35,6 +35,9 @@ class PhotoEditorView @JvmOverloads constructor(
     enum class TouchMode {
         VIEW_OR_SELECT_PERSON,
         PUSH_WARP,
+        PINCH_SLIM,
+        EXPAND_BLOAT,
+        RESTORE_BRUSH,
         ERASE_MASK,
         BLEMISH_TAP
     }
@@ -75,6 +78,7 @@ class PhotoEditorView @JvmOverloads constructor(
     var brushRadiusImg: Float = 90f
 
     var onPushStroke: ((startX: Float, startY: Float, endX: Float, endY: Float, radius: Float) -> Unit)? = null
+    var onBrushDab: ((x: Float, y: Float, radius: Float, mode: TouchMode) -> Unit)? = null
     var onBlemishTap: ((x: Float, y: Float, radius: Float) -> Unit)? = null
     var onPersonTapped: ((personId: Int) -> Unit)? = null
 
@@ -234,7 +238,15 @@ class PhotoEditorView @JvmOverloads constructor(
             if (showPersonBoxes && touchMode == TouchMode.VIEW_OR_SELECT_PERSON) {
                 drawPersonBoxes(canvas)
             }
-            if (touchMode == TouchMode.PUSH_WARP || touchMode == TouchMode.ERASE_MASK || touchMode == TouchMode.BLEMISH_TAP) {
+            if (touchMode != TouchMode.VIEW_OR_SELECT_PERSON) {
+                brushPreviewPaint.color = when (touchMode) {
+                    TouchMode.PUSH_WARP, TouchMode.ERASE_MASK -> Color.argb(210, 0xFF, 0x5A, 0x8A)
+                    TouchMode.PINCH_SLIM -> Color.argb(220, 0x36, 0xD6, 0xC3)
+                    TouchMode.EXPAND_BLOAT -> Color.argb(220, 0xF6, 0xC8, 0x6E)
+                    TouchMode.RESTORE_BRUSH -> Color.argb(220, 0xA8, 0xFF, 0xD8)
+                    TouchMode.BLEMISH_TAP -> Color.argb(200, 255, 255, 255)
+                    TouchMode.VIEW_OR_SELECT_PERSON -> Color.TRANSPARENT
+                }
                 previewCursorView?.let { c ->
                     canvas.drawCircle(c.x, c.y, brushRadiusImg * currentScale, brushPreviewPaint)
                 }
@@ -302,6 +314,11 @@ class PhotoEditorView @JvmOverloads constructor(
                         isStrokeActive = true
                         invalidate()
                     }
+                    TouchMode.PINCH_SLIM, TouchMode.EXPAND_BLOAT, TouchMode.RESTORE_BRUSH -> {
+                        isStrokeActive = true
+                        onBrushDab?.invoke(imgPt.x, imgPt.y, brushRadiusImg, touchMode)
+                        invalidate()
+                    }
                     TouchMode.BLEMISH_TAP -> {
                         onBlemishTap?.invoke(imgPt.x, imgPt.y, brushRadiusImg)
                     }
@@ -330,6 +347,17 @@ class PhotoEditorView @JvmOverloads constructor(
                             val dist = hypot((imgPt.x - lastTouchImg.x).toDouble(), (imgPt.y - lastTouchImg.y).toDouble())
                             if (dist >= 6.0) {
                                 onPushStroke?.invoke(lastTouchImg.x, lastTouchImg.y, imgPt.x, imgPt.y, brushRadiusImg)
+                                lastTouchImg.set(imgPt)
+                            }
+                            invalidate()
+                        }
+                    }
+                    TouchMode.PINCH_SLIM, TouchMode.EXPAND_BLOAT, TouchMode.RESTORE_BRUSH -> {
+                        if (isStrokeActive) {
+                            val dist = hypot((imgPt.x - lastTouchImg.x).toDouble(), (imgPt.y - lastTouchImg.y).toDouble())
+                            val stepThreshold = max(5f, brushRadiusImg * 0.18f).toDouble()
+                            if (dist >= stepThreshold) {
+                                onBrushDab?.invoke(imgPt.x, imgPt.y, brushRadiusImg, touchMode)
                                 lastTouchImg.set(imgPt)
                             }
                             invalidate()

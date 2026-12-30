@@ -121,7 +121,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MeiHoan Studio V2"
+                android:text="MeiHoan Studio V2.1 Pro"
                 android:textColor="@color/text_primary"
                 android:textSize="24sp"
                 android:textStyle="bold" />
@@ -131,8 +131,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Tự nhận diện 1 hoặc nhiều người • Chỉnh dáng tự động + AI Cloud chân thực
-Khuôn mặt • Da • Trang điểm • Xóa vật thể • Không gắn logo AI"
+                android:text="Nắn dáng 11 vùng &amp; 4 cọ Tinh chỉnh • Makeup Studio chuẩn Meitu&#10;Khuôn mặt • Da • Xóa vật thể • AI Cloud sạch không logo"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -310,8 +309,10 @@ Khuôn mặt • Da • Trang điểm • Xóa vật thể • Không gắn logo
 
                 <TextView
                     android:id="@+id/tvSlider1Label"
-                    android:layout_width="76dp"
+                    android:layout_width="84dp"
                     android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
                     android:text="Cường độ"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -348,8 +349,10 @@ Khuôn mặt • Da • Trang điểm • Xóa vật thể • Không gắn logo
 
                 <TextView
                     android:id="@+id/tvSlider2Label"
-                    android:layout_width="76dp"
+                    android:layout_width="84dp"
                     android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
                     android:text="Cỡ cọ"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
